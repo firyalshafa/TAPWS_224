@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open API Documentation</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .doc-wrap { max-width: 980px; margin: 40px auto; padding: 0 16px; }
+    .card { background:#fff; border:1px solid #e6e6e6; border-radius:14px; padding:24px; margin-bottom:18px; box-shadow:0 6px 18px rgba(0,0,0,.04);}
+    .muted { color:#666; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    pre { background:#f5f5f5; padding:14px; border-radius:10px; overflow:auto; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; border:1px solid #ddd; background:#fafafa; margin-right:6px;}
+    .hstack { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    a { color:#2b4fff; }
+  </style>
+</head>
+<body>
+
+  <div class="doc-wrap">
+    <h1>Open API Documentation</h1>
+    <p class="muted">
+      Dokumentasi endpoint untuk <b>Auth (User/Admin)</b>, <b>Admin Dashboard (CRUD)</b>, dan <b>Public API Consumer</b>.
+    </p>
+
+    <div class="card">
+      <h2>Base URL</h2>
+      <pre><code>http://localhost:3000/api</code></pre>
+      <div class="hstack">
+        <span class="badge">Auth: /auth</span>
+        <span class="badge">Admin: /admin</span>
+        <span class="badge">Public: /public</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1) Auth (Register / Login)</h2>
+      <p class="muted">Semua endpoint auth pakai JSON. Token yang diterima adalah JWT.</p>
+
+      <h3>✅ Register User</h3>
+      <pre><code>POST /auth/register</code></pre>
+      <pre><code>{
+  "name": "User Test",
+  "email": "user_test@gmail.com",
+  "password": "user123"
+}</code></pre>
+
+      <h3>✅ Login User</h3>
+      <pre><code>POST /auth/login</code></pre>
+      <pre><code>{
+  "email": "user_test@gmail.com",
+  "password": "user123"
+}</code></pre>
+      <p class="muted">Ambil <b>token</b> dari response (copy tokennya saja, tanpa tanda kutip).</p>
+
+      <hr style="margin:18px 0; border:none; border-top:1px solid #eee;">
+
+      <h3>✅ Register Admin</h3>
+      <pre><code>POST /auth/admin/register</code></pre>
+      <pre><code>{
+  "name": "Admin Test",
+  "email": "admin_test@gmail.com",
+  "password": "admin123"
+}</code></pre>
+
+      <h3>✅ Login Admin</h3>
+      <pre><code>POST /auth/admin/login</code></pre>
+      <pre><code>{
+  "email": "admin_test@gmail.com",
+  "password": "admin123"
+}</code></pre>
+      <p class="muted">Ambil <b>token admin</b> dari response.</p>
+    </div>
+
+    <div class="card">
+      <h2>2) Endpoint yang butuh JWT (Bearer Token)</h2>
+
+      <h3>✅ Cek token siapa (ME)</h3>
+      <pre><code>GET /auth/me</code></pre>
+
+      <p><b>Header:</b></p>
+      <pre><code>Authorization: Bearer &lt;token&gt;</code></pre>
+
+      <p class="muted">
+        Di Postman: tab <b>Authorization</b> → Type <b>Bearer Token</b> → paste token (tanpa teks "Bearer").
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>3) Admin API (wajib token ADMIN)</h2>
+      <p class="muted">Semua endpoint di bawah ini wajib JWT admin. Kalau pakai token user akan 403.</p>
+
+      <h3>✅ List Users (riwayat pendaftar)</h3>
+      <pre><code>GET /admin/users</code></pre>
+      <pre><code>Authorization: Bearer &lt;token_admin&gt;</code></pre>
+
+      <h3>✅ CRUD Services (data yang dijual / disediakan)</h3>
+
+      <h4>List Services</h4>
+      <pre><code>GET /admin/services</code></pre>
+
+      <h4>Create Service</h4>
+      <pre><code>POST /admin/services</code></pre>
+      <pre><code>{
+  "name": "RSUD Contoh",
+  "category": "Kesehatan",
+  "description": "Data rumah sakit daerah"
+}</code></pre>
+
+      <h4>Update Service</h4>
+      <pre><code>PUT /admin/services/:id</code></pre>
+      <pre><code>Contoh URL:
+PUT /admin/services/5</code></pre>
+      <pre><code>{
+  "name": "RSUD Update",
+  "category": "Kesehatan",
+  "description": "Updated desc"
+}</code></pre>
+      <p class="muted">
+        Catatan: Jangan pakai <b>/ID</b> di URL (harus angka). Di body <b>tidak perlu kirim id</b>.
+      </p>
+
+      <h4>Delete Service</h4>
+      <pre><code>DELETE /admin/services/:id</code></pre>
+      <pre><code>Contoh:
+DELETE /admin/services/5</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>4) Public API Consumer (pakai API Key)</h2>
+      <p class="muted">
+        Endpoint ini untuk "pembeli data" (client). Akses pakai header <b>x-api-key</b>.
+        API Key dibuat dari dashboard user (Generate API Key).
+      </p>
+
+      <h3>✅ List Public Services</h3>
+      <pre><code>GET /public/services</code></pre>
+      <p><b>Header:</b></p>
+      <pre><code>x-api-key: pk_live_8b26a74621eebb15aa97c04b23b10701ee747b7f81508c22</code></pre>
+      <p class="muted"><i>Contoh API Key dari database (user_id: 2, expires: 2026-02-11)</i></p>
+
+      <h3>✅ Detail Service</h3>
+      <pre><code>GET /public/services/:id</code></pre>
+      <pre><code>Contoh:
+GET /public/services/2</code></pre>
+      <p><b>Header:</b></p>
+      <pre><code>x-api-key: pk_live_8b26a74621eebb15aa97c04b23b10701ee747b7f81508c22</code></pre>
+
+      <p class="muted">
+        Jika API key salah/expired → harusnya 401/403 (tergantung implementasi).
+      </p>
+
+      <hr style="margin:18px 0; border:none; border-top:1px solid #eee;">
+
+      <h3>📋 Daftar API Key Aktif (dari database):</h3>
+      <table style="width:100%; border-collapse:collapse; font-size:13px;">
+        <thead>
+          <tr style="background:#f5f5f5; text-align:left;">
+            <th style="padding:8px; border:1px solid #ddd;">User ID</th>
+            <th style="padding:8px; border:1px solid #ddd;">API Key</th>
+            <th style="padding:8px; border:1px solid #ddd;">Expired At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">2</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_8b26a74621eebb15aa97c04b23b10701ee747b7f81508c22</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">2</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_965c22d307c61d6139788960528d4d4703ae1533d37404d</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">2</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_3a333293c234d1db35728eab17342d3a94a130c99620a9f4db</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">6</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_3e2492fbb15796d2deb8bc952edbbb422a4a4e956796c758</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">2</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_ccb315cb99b33f0f119296dd6dfdbe4c80c6af8108fc9d83</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">6</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_83be0fafc645788ef41cebcb3b93abeed4b082573fa7430e</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">2</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_57bfe74f51b0ed3b1acc9820b9adc73e453242600aaaab8e</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">9</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_be9e4d8f8223302133211e8af7c8e39f21d1a1fffe139297c</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">2</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_b0f7cc3e63d570c14d98dbea43829b5e35c6a5df8e4eae92</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+          <tr>
+            <td style="padding:8px; border:1px solid #ddd;">9</td>
+            <td style="padding:8px; border:1px solid #ddd; font-family:monospace; font-size:11px;">pk_live_b081efe77dc4f0e889ea42c56fe17e7e1a97d83889ca4a55</td>
+            <td style="padding:8px; border:1px solid #ddd;">2026-02-11</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:12px;">
+        <b>Catatan:</b> Gunakan salah satu API key di atas untuk testing endpoint public.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Link Cepat</h2>
+      <ul>
+        <li><a href="/index.html">Kembali ke Landing</a></li>
+        <li><a href="/public-consumer.html">Public API Consumer</a></li>
+        <li><a href="/login.html">Login User</a></li>
+        <li><a href="/admin-login.html">Login Admin</a></li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>

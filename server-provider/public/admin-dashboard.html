@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1>Admin Dashboard</h1>
+    <button id="btnLogoutAdmin" class="btn btn-danger">Logout Admin</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- USERS -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Riwayat User (yang sudah daftar)</h2>
+      <button id="btnReloadUsers" class="btn btn-primary">Reload Users</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70px;">ID</th>
+            <th>Nama</th>
+            <th>Email</th>
+            <th style="width:120px;">Role</th>
+            <th style="width:240px;">Created</th>
+          </tr>
+        </thead>
+        <tbody id="usersTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="card">
+    <div class="card-head">
+      <h2>CRUD Services</h2>
+      <button id="btnReloadServices" class="btn btn-primary">Reload Services</button>
+    </div>
+
+    <div class="grid2">
+      <!-- ADD -->
+      <div class="panel">
+        <h3>Tambah Service</h3>
+
+        <label>Name</label>
+        <input id="newName" placeholder="Contoh: Public Hospital API" />
+
+        <label>Category</label>
+        <input id="newCategory" placeholder="Contoh: Health" />
+
+        <label>Description</label>
+        <textarea id="newDesc" placeholder="Deskripsi service..."></textarea>
+
+        <button id="btnAddService" class="btn btn-primary full">Tambah</button>
+      </div>
+
+      <!-- LIST -->
+      <div class="panel">
+        <h3>List Services</h3>
+        <p class="hint">Edit langsung di input, lalu klik <b>Save</b>. Hapus pakai <b>Delete</b>.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px;">ID</th>
+                <th>Name</th>
+                <th style="width:160px;">Category</th>
+                <th>Description</th>
+                <th style="width:160px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="/js/admin-dashboard.js"></script>
+</body>
+</html>
